@@ -561,7 +561,9 @@ details.glossary[open] summary:after{content:'Приховати'}
     if (r === 'automatically_failed') return 'Автоскасування (оплата / система)';
     if (r === 'manually_failed_by_user') return 'Клієнт скасував сам';
     if (r === 'cannot_find_courier' || r === 'no_courier') return 'Не знайдено курʼєра';
-    if (r === 'rejected_by_provider' || r === 'provider_rejected') return 'Заклад відхилив';
+    if (r === 'rejected_by_provider' || r === 'provider_rejected' || r === 'merchant_rejected') return 'Заклад відхилив';
+    if (r === 'merchant_timeout') return 'Заклад не відповів (тайм-аут)';
+    if (r === 'other_or_system') return 'Інше / система / курʼєр / клієнт';
     if (r === 'order_not_accepted' || r === 'not_accepted_by_provider') return 'Заклад не прийняв';
     if (r === 'no_resolution') return 'Без запису резолюції';
     return humanize(reason);
