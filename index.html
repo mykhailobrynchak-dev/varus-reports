@@ -194,9 +194,9 @@ details.glossary[open] summary:after{content:'Приховати'}
         <div class="gloss-item"><b>CM L1</b>Contribution profit (маржа вкладу) першого рівня: `total_contribution_profit_eur`. € та % від GMV до знижок.</div>
         <div class="gloss-item"><b>CM L2</b>Contribution без demand incentives: `total_contribution_profit_without_demand_incentives_eur`. Показує маржу без витрат на попит (промо / інсентиви).</div>
         <div class="gloss-item"><b>Bolt+ GMV</b>GMV доставлених замовлень із підпискою Bolt+ (з вересня), ₴.</div>
-        <div class="gloss-item"><b>Частота Bolt+ / без підписки</b>Середня к-сть доставлених замовлень на унікального користувача з Bolt+ і без.</div>
+        <div class="gloss-item"><b>Частота Bolt+ / без підписки</b>За місяць: delivered-замовлення сегмента / унікальні user_id цього сегмента. Сегмент Bolt+ = is_bolt_plus_order; «без» — решта delivered. Це не частота по всьому життєвому циклу підписки, а orders per active user у місяці.</div>
         <div class="gloss-item"><b>AOV Bolt+ / без</b>Середній чек товарів (до знижок) для замовлень з підпискою і без.</div>
-        <div class="gloss-item"><b>Інвестиції spend Bolt / Discount</b>Витрати Bolt на Bolt+-кампанії та сума знижки кампанії (€ і ₴ за курсом звіту).</div>
+        <div class="gloss-item"><b>Spend Bolt</b>Витрати Bolt на Bolt+-кампанії (€ і ₴ за курсом звіту).</div>
       </details>
     </section>
 
@@ -229,10 +229,11 @@ details.glossary[open] summary:after{content:'Приховати'}
         <div class="gloss-item"><b>Утримані користувачі</b>Клієнти із замовленням у поточному і попередньому періоді (місяць-до-місяця або тиждень-до-тижня).</div>
         <div class="gloss-item"><b>Утримання, %</b>Утримані користувачі / активні користувачі попереднього періоду.</div>
         <div class="gloss-item"><b>Покази</b>Сесії, у яких клієнт побачив картку магазину VARUS у видачі.</div>
-        <div class="gloss-item"><b>Перегляди меню (Discovery, %)</b>Сесії з переглядом меню / сесії з показами.</div>
+        <div class="gloss-item"><b>Крок → крок</b>На піраміді кожен крок показує конверсію від попереднього: меню / покази, кошик / меню, замовлення / кошик.</div>
+        <div class="gloss-item"><b>Конверсія магазину (загальна), %</b>Замовлення / перегляди меню — наскрізна метрика магазину, не добуток кроків від показів.</div>
+        <div class="gloss-item"><b>Discovery, %</b>Сесії з переглядом меню / сесії з показами.</div>
         <div class="gloss-item"><b>Залучення меню, %</b>Сесії з додаванням товару в кошик / сесії з переглядом меню.</div>
         <div class="gloss-item"><b>Покидання кошика, %</b>Частка сесій з доданим товаром, що не завершились замовленням.</div>
-        <div class="gloss-item"><b>Конверсія магазину, %</b>Сесії із замовленням / сесії з переглядом меню.</div>
       </details>
     </section>
 
@@ -251,7 +252,6 @@ details.glossary[open] summary:after{content:'Приховати'}
         <div class="gloss-item"><b>Запізнення на пікап / доставки, %</b>Запізнення на пікап / до клієнта (5 хв+ у зваженій ops-метриці).</div>
         <div class="gloss-item"><b>Середній час доставки, хв</b>Середній час доставки замовлення.</div>
         <div class="gloss-item"><b>Час збирання магазинами, хв</b>Середній час, який магазин витрачає на збирання замовлення (зважений на кількість замовлень).</div>
-        <div class="gloss-item"><b>Медіана доступних SKU</b>Медіана розміру каталогу по live-магазинах (останній знімок у періоді).</div>
         <div class="gloss-item"><b>Доступність SKU (сесії), %</b>Частка SKU-сесій, у яких товар був доступний, а не out of stock. Формула: сума доступних SKU-сесій / сума всіх SKU-сесій × 100. Типово 90–97%.</div>
       </details>
     </section>
@@ -261,18 +261,17 @@ details.glossary[open] summary:after{content:'Приховати'}
       <p class="lead">Усі створені замовлення (не лише delivered). Причини — з фінальної резолюції замовлення (хто скасував і чому), а не з грубих прапорців «система / курʼєр / клієнт».</p>
       <div class="grid-4" id="failKpis"></div>
       <div class="grid-2" style="margin-top:14px">
-        <div class="card"><h3 style="margin-top:0">Частка невдалих замовлень, %</h3><div class="chart-box"><canvas id="cFailRates"></canvas></div></div>
+        <div class="card"><h3 style="margin-top:0">Частка невдалих замовлень, % від створених</h3><div class="chart-box"><canvas id="cFailRates"></canvas></div><div class="note">Стовпчики — ті самі 4 причини, що справа, у % від усіх створених ордерів. Лінія — сумарна частка невдалих.</div></div>
         <div class="card"><h3 style="margin-top:0">Причини невдалих замовлень, к-сть</h3><div class="chart-box"><canvas id="cFailReasons"></canvas></div></div>
       </div>
       <div class="card" style="margin-top:14px"><h3 style="margin-top:0">GMV доставлених і втрачений GMV, ₴</h3><div class="chart-box"><canvas id="cFailGmv"></canvas></div></div>
       <details class="glossary"><summary>Глосарій — Невдалі замовлення</summary>
         <div class="gloss-item"><b>Частка невдалих (всього), %</b>Недоставлені / усі створені замовлення.</div>
-        <div class="gloss-item"><b>Невдалі — заклад, %</b>Не доставлено і заклад відхилив або не відповів (bucket «Партнер»).</div>
-        <div class="gloss-item"><b>Невдалі — Bolt+курʼєр, %</b>Решта недоставлених поза партнером (курʼєр + клієнт + інше).</div>
-        <div class="gloss-item"><b>Партнер</b>Reject / timeout / provider fault: точка відхилила, не відповіла вчасно або актор провини — provider.</div>
+        <div class="gloss-item"><b>Частка за актором, %</b>Той самий розподіл, що в «Причини…, к-сть», але як % від усіх створених замовлень періоду (не від недоставлених).</div>
+        <div class="gloss-item"><b>Партнер</b>Reject / timeout / provider fault: точка відхилила, не відповіла або актор провини — provider (часто CS скасував через магазин).</div>
         <div class="gloss-item"><b>Курʼєр</b>Скасування / фейл з атрибуцією на курʼєра.</div>
         <div class="gloss-item"><b>Клієнт</b>Скасування з боку клієнта (user / eater / client).</div>
-        <div class="gloss-item"><b>Інше</b>Bolt / система / невідомо / оплата / підтримка без чіткого партнера-курʼєра-клієнта.</div>
+        <div class="gloss-item"><b>Інше</b>Bolt / система / невідомо / оплата без чіткого партнера-курʼєра-клієнта.</div>
         <div class="gloss-item"><b>Втрачений GMV</b>Сума GMV по недоставлених ордерах, ₴.</div>
       </details>
     </section>
@@ -788,41 +787,51 @@ details.glossary[open] summary:after{content:'Приховати'}
     const kpiEl = document.getElementById('cvpKpis');
     if (kpiEl) kpiEl.innerHTML = '';
 
-    // Воронка: останній період з показами — як % від показів (аби шкала була читабельною)
+    // Воронка: крок → крок від попереднього; загальна конверсія = замовлення / меню
     const withImp = users.filter(r => r.impressions != null && !isInc(r.period));
     const fr = withImp.length ? withImp[withImp.length - 1] : (uL || {});
     const frT = document.getElementById('cvpFunnelTitle');
     if (frT) frT.textContent = 'Воронка магазину · ' + (fr.period ? labelPeriod(fr.period) : '—');
-    const imp = Number(fr.impressions || 0);
     const abs = [
       Number(fr.impressions || 0),
       Number(fr.sessions_viewed || 0),
       Number(fr.sessions_added || 0),
       Number(fr.sessions_ordered || 0)
     ];
-    const rel = imp ? abs.map(v => Math.round(v * 1000 / imp) / 10) : [null, null, null, null];
+    const stepFromPrev = abs.map((v, i) => {
+      if (i === 0) return 100;
+      const prev = abs[i - 1];
+      return prev ? Math.round(v * 1000 / prev) / 10 : null;
+    });
     const stepLabels = [
       'Покази',
       'Перегляди меню',
       'Додавання в кошик',
       'Замовлення'
     ];
+    const stepFromLabels = [
+      'база воронки',
+      'від показів',
+      'від переглядів меню',
+      'від додавання в кошик'
+    ];
     const noteEl = document.getElementById('cvpFunnelNote');
     if (noteEl) {
-      noteEl.textContent = imp
-        ? `Піраміда — частка від показів (100% → Discovery ${pct(fr.discovery_rate)} → залучення ${pct(fr.menu_engagement_rate)} → конверсія магазину ${pct(fr.conversion_rate)}). Абсолютні сесії: ${fmt(abs[0])} → ${fmt(abs[1])} → ${fmt(abs[2])} → ${fmt(abs[3])}.`
+      noteEl.textContent = abs[0]
+        ? `На кожному кроці — конверсія від попереднього (${pct(stepFromPrev[1])} → ${pct(stepFromPrev[2])} → ${pct(stepFromPrev[3])}). Загальна конверсія магазину = замовлення / перегляди меню = ${pct(fr.conversion_rate)}. Абсолютні сесії: ${fmt(abs[0])} → ${fmt(abs[1])} → ${fmt(abs[2])} → ${fmt(abs[3])}.`
         : '';
     }
     const pyramid = document.getElementById('cvpFunnelPyramid');
     if (pyramid) {
-      const widths = ['100%', '78%', '56%', '38%'];
+      // ширина відносного «потоку» від показів (візуальний конус), підпис — крок від попереднього
+      const flow = abs[0] ? abs.map(v => Math.max(28, Math.round(v * 100 / abs[0]))) : [100, 78, 56, 38];
       const colors = ['#bbf7d0', '#86efac', '#34D186', '#1A1A2E'];
       const textCls = ['dark-text', 'dark-text', 'dark-text', 'light-text'];
       pyramid.innerHTML = stepLabels.map((lab, i) => {
-        const pctOfImp = rel[i] == null ? '—' : n(rel[i], 1) + '%';
-        return `<div class="funnel-step ${textCls[i]}" style="width:${widths[i]};background:${colors[i]}">
+        const stepPct = stepFromPrev[i] == null ? '—' : n(stepFromPrev[i], 1) + '%';
+        return `<div class="funnel-step ${textCls[i]}" style="width:${flow[i]}%;background:${colors[i]}">
           <div class="funnel-step-label">${lab}</div>
-          <div class="funnel-step-meta">${fmt(abs[i])} · ${pctOfImp} від показів</div>
+          <div class="funnel-step-meta">${fmt(abs[i])} · ${stepPct} ${stepFromLabels[i]}</div>
         </div>`;
       }).join('');
     }
@@ -891,7 +900,6 @@ details.glossary[open] summary:after{content:'Приховати'}
       { name: 'Запізнення доставки, %', key: 'late_delivery_rate', fmt: pct },
       { name: 'Середній час доставки, хв', key: 'avg_delivery_min', fmt: v => n(v, 1) },
       { name: 'Час збирання магазинами, хв', key: 'prep_min', fmt: v => n(v, 1) },
-      { name: 'Медіана доступних SKU', key: 'median_available_sku', fmt, src: 'sku' },
       { name: 'Доступність SKU (сесії), %', key: 'sku_availability_pct', fmt: pct }
     ];
     let html = '<table><thead><tr><th>Метрика</th>';
@@ -913,12 +921,34 @@ details.glossary[open] summary:after{content:'Приховати'}
     const fail = b.failed || [];
     const fLast = lastComplete(fail);
     const fPrev = prevComplete(fail);
+    const failByPeriod = byPeriod(fail);
+    const rmap = {};
+    (b.failed_reasons || []).forEach(r => {
+      const lab = failReasonLabel(r.fail_reason, r.actor_type);
+      rmap[r.period] = rmap[r.period] || {};
+      rmap[r.period][lab] = (rmap[r.period][lab] || 0) + Number(r.cnt || 0);
+    });
+    const failPeriods = fail.map(r => r.period);
+    const bucketColors = { 'Партнер': '#34D186', 'Курʼєр': '#2563eb', 'Клієнт': '#ca8a04', 'Інше': '#6b7280' };
+    const fixedLabs = FAIL_BUCKET_ORDER.map(k => FAIL_BUCKET_LABELS[k]);
+    const rateOfPlaced = (period, lab) => {
+      const placed = Number((failByPeriod[period] || {}).total_placed || 0);
+      if (!placed) return null;
+      return Math.round(Number((rmap[period] || {})[lab] || 0) * 1000 / placed) / 10;
+    };
+    const partnerCnt = fLast ? Number((rmap[fLast.period] || {})['Партнер'] || 0) : 0;
+    const restCnt = fLast
+      ? Number((rmap[fLast.period] || {})['Курʼєр'] || 0)
+        + Number((rmap[fLast.period] || {})['Клієнт'] || 0)
+        + Number((rmap[fLast.period] || {})['Інше'] || 0)
+      : 0;
+    const placedLast = fLast ? Number(fLast.total_placed || 0) : 0;
     const merchantGmv = (b.failed_reasons || []).filter(r => isMerchantFail(r.fail_reason, r.actor_type))
       .reduce((s, r) => s + Number(r.lost_gmv_uah || 0), 0);
     const k = [
       { label: 'Частка невдалих (всього)', value: pct(fLast && fLast.failed_rate_total), sub: deltaPp(fLast && fLast.failed_rate_total, fPrev && fPrev.failed_rate_total, true) },
-      { label: 'Невдалі — заклад', value: pct(fLast && fLast.failed_merchant_rate), sub: fmt(fLast && fLast.failed_merchant) + ' ордерів' },
-      { label: 'Невдалі — Bolt + курʼєр', value: pct(fLast && fLast.failed_bolt_courier_rate), sub: fmt(fLast && fLast.failed_bolt_courier) + ' ордерів' },
+      { label: 'Партнер', value: pct(placedLast ? partnerCnt * 100 / placedLast : null), sub: fmt(partnerCnt) + ' ордерів' },
+      { label: 'Курʼєр + клієнт + інше', value: pct(placedLast ? restCnt * 100 / placedLast : null), sub: fmt(restCnt) + ' ордерів' },
       { label: 'Втрачений GMV', value: uah((fail || []).reduce((s, r) => s + Number(r.lost_gmv_uah || 0), 0)), sub: 'партнерські причини ≈ ' + uah(merchantGmv) }
     ];
     document.getElementById('failKpis').innerHTML = k.map(x =>
@@ -928,13 +958,33 @@ details.glossary[open] summary:after{content:'Приховати'}
     const fLab = fail.map(r => labelPeriod(r.period));
     const fRaw = fail.map(r => r.period);
     mkChart('cFailRates', {
-      type: 'line',
-      data: { labels: fLab, datasets: [
-        { label: 'Частка невдалих (всього), %', data: fail.map(r => r.failed_rate_total), borderColor: '#dc2626', tension: .3, ...dashSeg(fRaw) },
-        { label: 'Невдалі — заклад, %', data: fail.map(r => r.failed_merchant_rate), borderColor: '#7c3aed', tension: .3, ...dashSeg(fRaw) },
-        { label: 'Невдалі — Bolt + курʼєр, %', data: fail.map(r => r.failed_bolt_courier_rate), borderColor: '#2563eb', tension: .3, ...dashSeg(fRaw) }
-      ] },
-      options: defOpts
+      type: 'bar',
+      data: {
+        labels: fLab,
+        datasets: [
+          ...fixedLabs.map(lab => ({
+            type: 'bar', label: lab + ', %', data: failPeriods.map(p => rateOfPlaced(p, lab)),
+            backgroundColor: bucketColors[lab] || '#9ca3af', stack: 'fail', order: 1, yAxisID: 'y'
+          })),
+          {
+            type: 'line', label: 'Невдалі разом, %', data: fail.map(r => r.failed_rate_total),
+            borderColor: '#1A1A2E', backgroundColor: '#1A1A2E', borderWidth: 3,
+            tension: .3, pointRadius: 4, order: 0, yAxisID: 'y', ...dashSeg(fRaw)
+          }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } },
+          tooltip: { callbacks: { label: c => `${c.dataset.label}: ${c.parsed.y == null ? '—' : n(c.parsed.y, 1) + '%'}` } }
+        },
+        scales: {
+          x: { stacked: true, ticks: { font: { size: 11 } } },
+          y: { stacked: true, beginAtZero: true, ticks: { font: { size: 11 }, callback: v => v + '%' }, title: { display: true, text: '% від створених' } }
+        }
+      }
     });
 
     mkChart('cFailGmv', {
@@ -953,15 +1003,6 @@ details.glossary[open] summary:after{content:'Приховати'}
       }
     });
 
-    const rmap = {};
-    (b.failed_reasons || []).forEach(r => {
-      const lab = failReasonLabel(r.fail_reason, r.actor_type);
-      rmap[r.period] = rmap[r.period] || {};
-      rmap[r.period][lab] = (rmap[r.period][lab] || 0) + Number(r.cnt || 0);
-    });
-    const failPeriods = fail.map(r => r.period);
-    const bucketColors = { 'Партнер': '#34D186', 'Курʼєр': '#2563eb', 'Клієнт': '#ca8a04', 'Інше': '#6b7280' };
-    const fixedLabs = FAIL_BUCKET_ORDER.map(k => FAIL_BUCKET_LABELS[k]);
     mkChart('cFailReasons', {
       type: 'bar',
       data: { labels: fLab, datasets: fixedLabs.map(lab => ({
@@ -1296,10 +1337,10 @@ details.glossary[open] summary:after{content:'Приховати'}
     const net = {};
     (D.network_stores || []).forEach(s => { net[s.provider_id] = s; });
     const rows = (b.stores || []).filter(r => r.period === p).sort((a, c) => Number(c.odr_pct || 0) - Number(a.odr_pct || 0));
-    let html = '<table><thead><tr><th>Магазин</th><th>Місто</th><th>Замовлення</th><th>ODR %</th><th>Кількість %</th><th>Заміни %</th></tr></thead><tbody>';
+    let html = '<table><thead><tr><th>Магазин</th><th>Місто</th><th>Замовлення</th><th>ODR %</th><th>Заміни %</th></tr></thead><tbody>';
     rows.slice(0, 40).forEach(r => {
       const meta = net[r.provider_id] || r;
-      html += `<tr><td>${meta.provider_name || r.provider_id}</td><td>${meta.city_name || ''}</td><td class="num">${fmt(r.orders)}</td><td class="num">${pct(r.odr_pct)}</td><td class="num">${pct(r.qty_pct)}</td><td class="num">${pct(r.repl_pct)}</td></tr>`;
+      html += `<tr><td>${meta.provider_name || r.provider_id}</td><td>${meta.city_name || ''}</td><td class="num">${fmt(r.orders)}</td><td class="num">${pct(r.odr_pct)}</td><td class="num">${pct(r.repl_pct)}</td></tr>`;
     });
     html += '</tbody></table>';
     document.getElementById('odrStoreTable').innerHTML = html;
@@ -1646,22 +1687,37 @@ details.glossary[open] summary:after{content:'Приховати'}
           type: 'bar',
           data: {
             labels: bpLab,
-            datasets: [{
-              label: 'Bolt+ GMV, ₴',
-              data: bpRows.map(r => r.bolt_plus_gmv_uah == null ? null : Number(r.bolt_plus_gmv_uah)),
-              backgroundColor: 'rgba(52,209,134,.65)',
-              borderRadius: 4
-            }]
+            datasets: [
+              {
+                type: 'bar', label: 'Bolt+ GMV, ₴', order: 1, yAxisID: 'y',
+                data: bpRows.map(r => r.bolt_plus_gmv_uah == null ? null : Number(r.bolt_plus_gmv_uah)),
+                backgroundColor: 'rgba(52,209,134,.65)', borderRadius: 4
+              },
+              {
+                type: 'line', label: 'Замовлення Bolt+', order: 0, yAxisID: 'y1',
+                data: bpRows.map(r => r.plus_orders == null ? null : Number(r.plus_orders)),
+                borderColor: '#1A1A2E', backgroundColor: '#1A1A2E', borderWidth: 3,
+                tension: 0.25, pointRadius: 4, pointBackgroundColor: '#1A1A2E'
+              }
+            ]
           },
           options: {
             responsive: true, maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
             plugins: {
               legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } },
-              tooltip: { callbacks: { label: c => `${c.dataset.label}: ${uahFull(c.parsed.y)}` } }
+              tooltip: {
+                callbacks: {
+                  label: c => c.dataset.yAxisID === 'y1'
+                    ? `${c.dataset.label}: ${fmt(c.parsed.y)}`
+                    : `${c.dataset.label}: ${uahFull(c.parsed.y)}`
+                }
+              }
             },
             scales: {
               x: { ticks: { font: { size: 11 } } },
-              y: { beginAtZero: true, title: { display: true, text: '₴' }, ticks: { font: { size: 11 }, callback: v => uah(v) } }
+              y: { beginAtZero: true, title: { display: true, text: 'GMV, ₴' }, ticks: { font: { size: 11 }, callback: v => uah(v) } },
+              y1: { beginAtZero: true, position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'Замовлення' }, ticks: { font: { size: 11 } } }
             }
           }
         });
@@ -1675,8 +1731,6 @@ details.glossary[open] summary:after{content:'Приховати'}
           <th class="num">AOV без</th>
           <th class="num">Spend Bolt €</th>
           <th class="num">Spend Bolt ₴</th>
-          <th class="num">Discount €</th>
-          <th class="num">Discount ₴</th>
         </tr></thead><tbody>`;
         bpRows.forEach(r => {
           bt += `<tr>
@@ -1689,8 +1743,6 @@ details.glossary[open] summary:after{content:'Приховати'}
             <td class="num">${r.non_aov_uah == null ? '—' : n(r.non_aov_uah, 0) + ' ₴'}</td>
             <td class="num">${r.spend_bolt_eur == null ? '—' : n(r.spend_bolt_eur, 2) + ' €'}</td>
             <td class="num">${uahFull(r.spend_bolt_uah)}</td>
-            <td class="num">${r.discount_eur == null ? '—' : n(r.discount_eur, 2) + ' €'}</td>
-            <td class="num">${uahFull(r.discount_uah)}</td>
           </tr>`;
         });
         bt += '</tbody></table>';
