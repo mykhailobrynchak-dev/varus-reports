@@ -823,13 +823,13 @@ details.glossary[open] summary:after{content:'Приховати'}
     }
     const pyramid = document.getElementById('cvpFunnelPyramid');
     if (pyramid) {
-      // ширина відносного «потоку» від показів (візуальний конус), підпис — крок від попереднього
-      const flow = abs[0] ? abs.map(v => Math.max(28, Math.round(v * 100 / abs[0]))) : [100, 78, 56, 38];
+      // Рівномірні сходинки піраміди; підпис — конверсія від попереднього кроку
+      const widths = ['100%', '78%', '56%', '38%'];
       const colors = ['#bbf7d0', '#86efac', '#34D186', '#1A1A2E'];
       const textCls = ['dark-text', 'dark-text', 'dark-text', 'light-text'];
       pyramid.innerHTML = stepLabels.map((lab, i) => {
         const stepPct = stepFromPrev[i] == null ? '—' : n(stepFromPrev[i], 1) + '%';
-        return `<div class="funnel-step ${textCls[i]}" style="width:${flow[i]}%;background:${colors[i]}">
+        return `<div class="funnel-step ${textCls[i]}" style="width:${widths[i]};background:${colors[i]}">
           <div class="funnel-step-label">${lab}</div>
           <div class="funnel-step-meta">${fmt(abs[i])} · ${stepPct} ${stepFromLabels[i]}</div>
         </div>`;
